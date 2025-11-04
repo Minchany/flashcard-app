@@ -1,0 +1,188 @@
+/* -------------------------------------- */
+/* 💡 [핵심 해결] 모든 요소의 크기 계산 방식 통일 (3D 튕김/밀림 해결) */
+/* -------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+/* -------------------------------------- */
+/* 기본 및 공통 스타일 */
+/* -------------------------------------- */
+body { 
+    font-family: Arial, sans-serif; 
+    text-align: center; 
+    padding: 20px; 
+    background-color: #f4f4f9; 
+}
+h1 { 
+    color: #333; 
+    /* 💡 제목 아래 간격 복원 */
+    margin-top: 0; 
+    margin-bottom: 10px; 
+}
+hr { 
+    margin: 30px 0; 
+    border: none; 
+    border-top: 1px solid #ccc; 
+}
+
+/* -------------------------------------- */
+/* 입력 폼 및 버튼 스타일 */
+/* -------------------------------------- */
+#input-area input { 
+    padding: 10px; 
+    margin: 5px; 
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    width: 250px; 
+}
+#add-btn { 
+    padding: 10px 20px; 
+    background-color: #007bff; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+}
+#add-btn:hover { 
+    background-color: #0056b3; 
+}
+
+/* 리셋 버튼 스타일 */
+.reset-btn { 
+    padding: 10px 20px; 
+    /* 💡 버튼 아래 간격 복원 */
+    margin-bottom: 20px;
+    background-color: #ffc107; 
+    color: #333; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-weight: bold;
+}
+.reset-btn:hover {
+    background-color: #e0a800;
+}
+
+/* -------------------------------------- */
+/* 플래시카드 스타일 */
+/* -------------------------------------- */
+#flashcard-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 20px; 
+    justify-content: center; 
+    margin-top: 20px; 
+}
+
+.flashcard { 
+    width: 300px; 
+    height: 180px; 
+    perspective: 1000px; 
+    cursor: pointer; 
+    transform-style: preserve-3d; 
+}
+
+.card-inner { 
+    width: 100%; 
+    height: 100%; 
+    transition: transform 0.6s;
+    transform-style: preserve-3d; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+    border-radius: 10px; 
+}
+
+.flashcard.flipped .card-inner { 
+    transform: rotateY(180deg); 
+}
+
+.card-face { 
+    position: absolute; 
+    top: 0;           
+    left: 0;          
+    width: 100%; 
+    height: 100%; 
+    backface-visibility: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+    border-radius: 10px; 
+}
+
+/* 앞면 (단어) 스타일 */
+.card-front { 
+    background-color: #ffffff; 
+    color: #333; 
+    border: 3px solid #007bff; 
+    position: relative; /* 삭제 버튼 기준점 */
+}
+
+/* 뒷면 (정의) 스타일 */
+.card-back { 
+    background-color: #007bff; 
+    color: white; 
+    transform: rotateY(180deg);
+}
+
+/* 복습 버튼 및 삭제 버튼 스타일 (이전과 동일) */
+.review-buttons { margin-top: 10px; display: flex; gap: 10px; }
+.review-buttons button { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.review-buttons .correct-btn { background-color: #28a745; color: white; }
+.review-buttons .incorrect-btn { background-color: #dc3545; color: white; }
+/* 삭제 버튼 스타일 */
+/* 삭제 버튼 스타일 */
+/* 삭제 버튼 스타일 */
+.delete-btn { 
+    position: absolute; 
+    top: 5px; 
+    right: 5px; 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    color: #dc3545; 
+    font-size: 1.2em; 
+    opacity: 0.7; 
+    transition: opacity 0.2s;
+    z-index: 9999; 
+    /* 💥 모든 transform 관련 속성은 제거합니다. */
+}
+.delete-btn:hover { opacity: 1; }
+
+/* -------------------------------------- */
+/* 오답 목록 스타일 */
+/* -------------------------------------- */
+#review-list-area { 
+    width: 80%; 
+    margin: 40px auto; 
+    padding: 20px; 
+    background-color: #fff; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+    text-align: left; 
+}
+
+#review-list-area h2 { 
+    color: #dc3545; 
+    border-bottom: 2px solid #eee; 
+    padding-bottom: 10px; 
+    /* 💡 제목 아래 간격 복원 */
+    margin-bottom: 15px; 
+}
+
+#incorrect-list { 
+    /* 💡 목록 기호 제거 및 기본 간격 복원 */
+    list-style: none; 
+    padding: 0; 
+    /* ul의 기본 마진을 없애는 대신, 필요한 간격을 li에 줄 것입니다. */
+    margin: 0;
+}
+
+#incorrect-list li {
+    /* 💡 개별 항목 간격 복원 */
+    margin-bottom: 8px; 
+    padding-left: 0; 
+    line-height: 1.5;
+}
